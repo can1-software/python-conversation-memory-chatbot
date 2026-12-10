@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conversation Memory Chatbot</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
+    <style type="text/tailwindcss">
+
+        .markdown p {
+            @apply mb-3;
+        }
+
+        .markdown h1,
+        .markdown h2,
+        .markdown h3 {
+            @apply my-3 text-lg font-semibold;
+        }
+
+        .markdown ul {
+            @apply mb-3 list-disc pl-5;
+        }
+
+        .markdown ol {
+            @apply mb-3 list-decimal pl-5;
+        }
+
+        .markdown li {
+            @apply mb-1;
+        }
+
+        .markdown pre {
+            @apply my-3 overflow-x-auto rounded-xl bg-black p-4;
+        }
+
+        .markdown code {
+            @apply rounded bg-zinc-800 px-1 text-blue-300;
+        }
+
+        .markdown pre code {
+            @apply bg-transparent p-0;
+        }
+
+        .markdown table {
+            @apply my-3 w-full border-collapse;
+        }
+
+        .markdown td,
+        .markdown th {
+            @apply border border-zinc-700 p-2;
+        }
+
+        .markdown a {
+            @apply text-blue-400 underline;
+        }
+
+        .markdown > :last-child {
+            @apply mb-0;
+        }
+
+    </style>
+</head>
+
+<body class="bg-zinc-900 text-zinc-100">
+
+    <div class="flex h-dvh">
+
+        <aside class="flex w-36 shrink-0 flex-col border-r border-zinc-800 bg-zinc-950 p-3 sm:w-64 sm:p-4">
+
+            <h1 class="mb-6 text-lg font-semibold">
+                AI Chatbot
+            </h1>
+
+            <button
+                id="new-chat"
+                data-i18n="newChatButton"
+                class="mb-6 rounded-xl border border-zinc-700 p-3 text-left text-sm hover:bg-zinc-800 disabled:opacity-50"
+            >
+                + New chat
+            </button>
+
+            <p
+                data-i18n="chatHistory"
+                class="mb-3 text-xs text-zinc-500"
+            >
+                Chat history
+            </p>
+
+            <div
+                id="session-list"
+                class="flex-1 space-y-1 overflow-y-auto"
+            ></div>
+
+            <p class="mt-4 text-xs text-zinc-500">
+                LangChain · Groq · SQLite
+            </p>
+
+        </aside>
+
+        <main class="flex min-w-0 flex-1 flex-col">
+
+            <header class="border-b border-zinc-800 px-5 py-4">
+                <h2 class="font-semibold">GPT-OSS 20B</h2>
+
+                <p class="text-xs text-zinc-500">
+                    Conversation Memory Chatbot
+                </p>
+            </header>
+
+            <div
+                id="chat-messages"
+                class="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 overflow-y-auto p-5"
+                role="log"
+            ></div>
+
+            <p
+                id="status"
+                class="px-5 text-center text-sm text-zinc-400"
+                aria-live="polite"
+            ></p>
+
+            <footer class="p-5">
+
+                <form
+                    id="chat-form"
+                    action="/chat/stream"
+                    method="POST"
+                    class="mx-auto flex max-w-3xl gap-3 rounded-2xl border border-zinc-700 bg-zinc-800 p-3"
+                >
+
+                    <input
+                        id="message-input"
+                        name="message"
+                        type="text"
+                        data-i18n-placeholder="messagePlaceholder"
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                        maxlength="4000"
+                        required
+                        disabled
+                        class="min-w-0 flex-1 bg-transparent px-2 outline-none"
+                    >
+
+                    <button
+                        id="send-button"
+                        type="submit"
+                        data-i18n="send"
+                        disabled
+                        class="rounded-xl bg-white px-4 py-2 font-medium text-black hover:bg-zinc-300 disabled:opacity-40"
+                    >
+                        Send
+                    </button>
+
+                </form>
+
+                <p
+                    data-i18n="disclaimer"
+                    class="mt-3 text-center text-xs text-zinc-500"
+                >
+                    AI-generated responses may contain errors.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
